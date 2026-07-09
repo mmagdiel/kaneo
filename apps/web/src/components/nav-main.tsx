@@ -29,6 +29,14 @@ export function NavMain() {
 
   const navItems = [
     {
+      title: t("navigation:sidebar.global", {
+        defaultValue: "Global",
+      }),
+      url: "/dashboard/global",
+      isActive: window.location.pathname === "/dashboard/global",
+      badge: null,
+    },
+    {
       title: t("navigation:sidebar.projects"),
       url: `/dashboard/workspace/${workspace.id}`,
       isActive:
