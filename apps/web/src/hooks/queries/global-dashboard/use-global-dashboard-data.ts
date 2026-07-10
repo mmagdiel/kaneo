@@ -168,11 +168,11 @@ function useGlobalDashboardData({ workspaceId }: { workspaceId: string }) {
       for (const task of project.tasks) {
         const role: ColumnRole = classifyColumn(task.status ?? "");
         if (role !== "review" && role !== "block") continue;
-
         const parsed = parseActivityHash(
           task.title ?? "",
           activityTemplateSubset,
         );
+
         if (!parsed) continue;
 
         const activityType = findActivityType(
@@ -181,7 +181,6 @@ function useGlobalDashboardData({ workspaceId }: { workspaceId: string }) {
         );
         if (!activityType) continue;
         if (!hasClientMustApproveSubtask(activityType)) continue;
-
         pendingReviews.push({
           task,
           projectId: project.id,

@@ -299,6 +299,10 @@ export function classifyClient(
   return { status, summary };
 }
 
+function cleanText(text: string): string {
+  return text.replace(/_/g, " ");
+}
+
 /**
  * Build the per-team-member workload view for the active `spring_period`.
  *
@@ -327,7 +331,7 @@ export function aggregatedWorkload(
   return Object.entries(templates.team).map(([roleKey, member]) => ({
     userId: member.kaneo_user_id,
     name: member.name,
-    description: `${member.desc} (${roleKey})`,
+    description: `${member.desc} (${cleanText(roleKey)})`,
     count: counts.get(member.kaneo_user_id) ?? 0,
   }));
 }

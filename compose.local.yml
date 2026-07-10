@@ -25,7 +25,13 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    restart: unless-stopped
+    develop:
+      watch:
+        - action: rebuild
+          path: ./apps/api
+        - action: rebuild
+          path: ./packages
+    restart: unless-stopped          
 
 #  Optional
 #  redis:
@@ -43,7 +49,11 @@ services:
       - .env.local
     depends_on:
       - api
-    restart: unless-stopped
+    develop:
+      watch:
+        - action: rebuild
+          path: ./apps/web
+    restart: unless-stopped          
 
 volumes:
   postgres_data:

@@ -12,7 +12,7 @@
 	"overloaded_warning": 4,
 	"overloaded_danger": 6,
 	"team": {
-		"recording": {
+		"recording_manager": {
 			"name": "Johan",
 			"kaneo_user_id": "2GCxzSryjgif27MaCmCu0BlSPgTNDGyJ",
 			"desc": "Recordings: photos, audio and video"
@@ -22,37 +22,32 @@
 			"kaneo_user_id": "2GCxzSryjgif27MaCmCu0BlSPgTNDGyJ",
 			"desc": "Internal monitoring + web articles + developments"
 		},
-		"development": {
-			"name": "Magdiel",
-			"kaneo_user_id": "2GCxzSryjgif27MaCmCu0BlSPgTNDGyJ",
-			"desc": "Implementation of all developments"
-		},
 		"traffic": {
 			"name": "Luis",
 			"kaneo_user_id": "S3WhF35BoXeDADY863tVaZx3RgBMO8l9",
 			"desc": "Paid traffic + development strategy (excluding CRM/Email)"
 		},
-		"content": {
+		"creative_director": {
 			"name": "Santiago",
 			"kaneo_user_id": "8XKsCvRj6Ni7QA6PhMUtuRqUght99Vex",
-			"desc": "Content, quality, design/architecture of developments"
+			"desc": "Content, quality, design/architecture of design"
 		},
-		"design": {
+		"visual_designer": {
 			"name": "Angelo",
 			"kaneo_user_id": "ze0HJRHK4JeFytEtZ1So4pYobJ509os2",
 			"desc": "Covers, posts, carousels, UI/UX"
 		},
-		"edition_senior": {
+		"editor_senior": {
 			"name": "Manuel",
 			"kaneo_user_id": "Qcdwfz2VbLhzFuuFBIZhlhWCwa1FdPT7",
 			"desc": "Senior animation and video editor"
 		},
-		"junior_edition": {
+		"editor_junior": {
 			"name": "Oscar",
 			"kaneo_user_id": "Qcdwfz2VbLhzFuusdfZhlhWCwa1FdPT7",
 			"desc": "Junior video editor"
 		},
-		"client_rel": {
+		"community_manager": {
 			"name": "Yenifer",
 			"kaneo_user_id": "iWzjYFnFxkmDe0KtNcc0yOiekMv9PZL8",
 			"desc": "Customer communication + Email/CRM strategy"

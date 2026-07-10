@@ -158,6 +158,10 @@ We're always looking for help, whether that's:
 
 Check out [CONTRIBUTING.md](CONTRIBUTING.md) for the details on how to get involved.
 
+## Run docker on development
+
+docker compose -f compose.local.yml up --build
+
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
@@ -171,3 +175,4 @@ MIT License - see [LICENSE](LICENSE) for details.
 <p align="center">
   Built with ❤️ by the Kaneo team and <a href="#contributors">contributors</a>
 </p>
+
