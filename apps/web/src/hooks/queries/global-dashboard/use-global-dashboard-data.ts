@@ -3,36 +3,26 @@ import { useMemo } from "react";
 import activityTemplates from "@/assets/activity-templates.json";
 import type { ActivityTemplatesSubset } from "@/features/global-dashboard/lib/activity-hash";
 import { parseActivityHash } from "@/features/global-dashboard/lib/activity-hash";
+import type {
+  ClientSummary,
+  ColumnRole,
+  ReleaseEntry,
+  TaskStatus,
+  TemplatesSubset,
+  WorkloadEntry,
+} from "@/features/global-dashboard/lib/delay-detection";
 import {
   aggregatedRelease,
   aggregatedWorkload,
-  type ClientSummary,
-  type ColumnRole,
   classifyClient,
   classifyColumn,
   healthTokenFor,
-  type ReleaseEntry,
   resolveSpringPeriod,
-  type TaskStatus,
-  type TemplatesSubset,
-  type WorkloadEntry,
 } from "@/features/global-dashboard/lib/delay-detection";
-import getColumns from "@/fetchers/column/get-columns";
+import getTasks from "@/fetchers/task/get-tasks";
 import useGetProjects from "@/hooks/queries/project/use-get-projects";
-
-type ColumnRow = {
-  id: string;
-  name: string;
-  slug: string;
-  isFinal: boolean;
-  position?: number;
-};
-
-type ProjectWithTasks = {
-  id: string;
-  name: string;
-  tasks: import("@/types/task").default[];
-};
+import type { ProjectWithTasks } from "@/types/project";
+import type Task from "@/types/task";
 
 export type SlackChannel = {
   channel: string;
@@ -40,7 +30,7 @@ export type SlackChannel = {
 };
 
 export type PendingReviewEntry = {
-  task: import("@/types/task").default;
+  task: Task;
   projectId: string;
   projectName: string;
   updatedAt: string;
@@ -83,29 +73,36 @@ const SLACK_CHANNELS: SlackChannel[] = [
  * Compose every input the Global dashboard renders: clients (with health
  * rollup), pending reviews, releases-this-week, and per-team workload.
  *
- * The hook owns the only `useQueries` call in this feature: one column
- * fetch per project runs in parallel so the projects-with-tasks fetch
- * dominates the wall clock.
+ * The hook owns the only `useQueries` call in this feature: one task fetch
+ * per project runs in parallel via `GET /task/tasks/{projectId}`, which
+ * returns columns-with-tasks, `archivedTasks`, `plannedTasks`, and the
+ * `labels[]`/`externalLinks[]` we need for richer rendering. We derive the
+ * project's `isFinal` column ids from that same response, eliminating the
+ * separate column fetch.
  */
 function useGlobalDashboardData({ workspaceId }: { workspaceId: string }) {
   const projectsQuery = useGetProjects({ workspaceId });
 
-  const projects = (projectsQuery.data ?? []) as unknown as ProjectWithTasks[];
+  const projectEntries = (projectsQuery.data ?? []) as Array<{
+    id: string;
+    name: string;
+  }>;
   const projectIds = useMemo(
-    () => projects.map((project) => project.id),
-    [projects],
+    () => projectEntries.map((project) => project.id),
+    [projectEntries],
   );
 
-  const columnsQueries = useQueries({
+  const projectTasksQueries = useQueries({
     queries: projectIds.map((projectId) => ({
-      queryKey: ["columns", projectId],
-      queryFn: () => getColumns(projectId) as Promise<ColumnRow[]>,
+      queryKey: ["project-tasks", projectId],
+      queryFn: () => getTasks(projectId) as Promise<ProjectWithTasks>,
       enabled: !!projectId,
     })),
   });
 
   const isLoading =
-    projectsQuery.isLoading || columnsQueries.some((query) => query.isLoading);
+    projectsQuery.isLoading ||
+    projectTasksQueries.some((query) => query.isLoading);
 
   const payload = useMemo<GlobalDashboardPayload>(() => {
     const templates = activityTemplates as unknown as TemplatesSubset;
@@ -116,28 +113,50 @@ function useGlobalDashboardData({ workspaceId }: { workspaceId: string }) {
     const period = resolveSpringPeriod(now, templates.spring_period);
     const implicitDueDate = period.end;
 
-    // Harvest isFinal column ids per project, plus a single set across all
-    // projects for release aggregation.
+    // Harvest isFinal column ids and full task lists per project. The
+    // `getTasks` response already groups tasks by column, so we tag each
+    // task with its column id during aggregation — `classifyTask` and
+    // `aggregatedRelease` then check `task.columnId` against the project's
+    // `isFinal` set, exactly like the previous column-based flow.
     const isFinalColumnIdsByProject = new Map<string, Set<string>>();
-    projects.forEach((project, index) => {
-      const projectIsFinal = new Set<string>();
-      const query = columnsQueries[index];
-      const columns = (query?.data ?? []) as ColumnRow[];
-      for (const column of columns) {
-        if (column.isFinal) projectIsFinal.add(column.id);
+    const tasksByProjectId = new Map<string, Task[]>();
+
+    projectEntries.forEach((project, index) => {
+      const query = projectTasksQueries[index];
+      const data = (query?.data ?? null) as ProjectWithTasks | null;
+
+      const isFinalIds = new Set<string>();
+      const tasks: Task[] = [];
+
+      if (data) {
+        for (const column of data.columns) {
+          if (column.isFinal) isFinalIds.add(column.id);
+          for (const task of column.tasks) {
+            tasks.push({ ...task, columnId: column.id });
+          }
+        }
+        for (const task of data.archivedTasks) {
+          tasks.push({ ...task, columnId: "archived" });
+        }
+        for (const task of data.plannedTasks) {
+          tasks.push({ ...task, columnId: "planned" });
+        }
       }
-      isFinalColumnIdsByProject.set(project.id, projectIsFinal);
+
+      isFinalColumnIdsByProject.set(project.id, isFinalIds);
+      tasksByProjectId.set(project.id, tasks);
     });
 
     const clientNameByProjectId = new Map<string, string>(
-      projects.map((project) => [project.id, project.name]),
+      projectEntries.map((project) => [project.id, project.name]),
     );
 
     // 1. Clients.
-    const clients: ClientDashboardEntry[] = projects.map((project) => {
+    const clients: ClientDashboardEntry[] = projectEntries.map((project) => {
       const projectFinal =
         isFinalColumnIdsByProject.get(project.id) ?? new Set<string>();
-      const { status, summary } = classifyClient(project.tasks, {
+      const tasks = tasksByProjectId.get(project.id) ?? [];
+      const { status, summary } = classifyClient(tasks, {
         now,
         isFinalColumnIds: projectFinal,
         implicitDueDate,
@@ -164,23 +183,19 @@ function useGlobalDashboardData({ workspaceId }: { workspaceId: string }) {
     // 2. Pending reviews: tasks in a review/block column where the activity
     //    template declares any `client_must_approve` subtask.
     const pendingReviews: PendingReviewEntry[] = [];
-    for (const project of projects) {
-      for (const task of project.tasks) {
+    for (const project of projectEntries) {
+      const tasks = tasksByProjectId.get(project.id) ?? [];
+      for (const task of tasks) {
+        const clientKeywords = ["client", "cliente"];
         const role: ColumnRole = classifyColumn(task.status ?? "");
+
         if (role !== "review" && role !== "block") continue;
-        const parsed = parseActivityHash(
-          task.title ?? "",
-          activityTemplateSubset,
+        const isTagClient = task.labels?.some((item) =>
+          clientKeywords.includes(item?.name?.toLowerCase()),
         );
 
-        if (!parsed) continue;
+        if (!isTagClient) continue;
 
-        const activityType = findActivityType(
-          activityTemplateSubset,
-          parsed.hash,
-        );
-        if (!activityType) continue;
-        if (!hasClientMustApproveSubtask(activityType)) continue;
         pendingReviews.push({
           task,
           projectId: project.id,
@@ -209,17 +224,31 @@ function useGlobalDashboardData({ workspaceId }: { workspaceId: string }) {
     // Aggregate releases across all projects, applying each project's own
     // isFinal column ids.
     const releases: ReleaseEntry[] = [];
-    for (const project of projects) {
+    for (const project of projectEntries) {
       const projectFinal =
         isFinalColumnIdsByProject.get(project.id) ?? new Set<string>();
-      releases.push(
-        ...aggregatedRelease(project.tasks, releasesContext, projectFinal),
-      );
+      const tasks = tasksByProjectId.get(project.id) ?? [];
+      releases.push(...aggregatedRelease(tasks, releasesContext, projectFinal));
     }
 
     // 4. Workload.
-    const allTasks = projects.flatMap((project) => project.tasks);
-    const workload = aggregatedWorkload(allTasks, templates, period);
+    const allTasks = projectEntries.flatMap(
+      (project) => tasksByProjectId.get(project.id) ?? [],
+    );
+    // Union of every project's isFinal column ids so the workload aggregation
+    // can detect "completed this period" without knowing about per-project
+    // state. Column ids are cuid2 strings and unique across projects in
+    // practice.
+    const allFinalColumnIds = new Set<string>();
+    for (const ids of isFinalColumnIdsByProject.values()) {
+      for (const id of ids) allFinalColumnIds.add(id);
+    }
+    const workload = aggregatedWorkload(
+      allTasks,
+      templates,
+      period,
+      allFinalColumnIds,
+    );
 
     return {
       clients,
@@ -228,38 +257,9 @@ function useGlobalDashboardData({ workspaceId }: { workspaceId: string }) {
       workload,
       slackChannels: SLACK_CHANNELS,
     };
-  }, [projects, columnsQueries]);
+  }, [projectEntries, projectTasksQueries]);
 
   return { data: payload, isLoading };
-}
-
-function findActivityType(templates: ActivityTemplatesSubset, hash: string) {
-  return templates.activity_types.find(
-    (type) => type.hash_prefix.toUpperCase() === hash.toUpperCase(),
-  );
-}
-
-function hasClientMustApproveSubtask(activityType: unknown): boolean {
-  if (!activityType || typeof activityType !== "object") return false;
-  const record = activityType as Record<string, unknown>;
-  const candidates: unknown[] = [
-    record.modalities,
-    (record as { subtasks?: unknown }).subtasks,
-  ];
-  return candidates.some((candidate) => visitSubtasks(candidate));
-}
-
-function visitSubtasks(value: unknown): boolean {
-  if (!value || typeof value !== "object") return false;
-  if (Array.isArray(value)) {
-    return value.some((entry) => visitSubtasks(entry));
-  }
-  const record = value as Record<string, unknown>;
-  if (record.client_must_approve === true) return true;
-  for (const entry of Object.values(record)) {
-    if (visitSubtasks(entry)) return true;
-  }
-  return false;
 }
 
 export default useGlobalDashboardData;

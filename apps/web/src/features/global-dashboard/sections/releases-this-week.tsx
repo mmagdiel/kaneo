@@ -51,23 +51,23 @@ function ReleasesThisWeek({ releases, isLoading }: ReleasesThisWeekProps) {
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">
-                    {release.clientName}
+                    {release.task.title}
                   </p>
+                  {badge ? (
+                    <span
+                      className="shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-medium"
+                      style={{ color: badge.color, backgroundColor: badge.bg }}
+                    >
+                      {release.badge}
+                    </span>
+                  ) : null}
                   <p className="truncate text-xs text-muted-foreground">
-                    {release.activityHash ?? "Unknown"}
+                    {release.clientName}
                   </p>
                 </div>
                 <span className="shrink-0 text-xs text-muted-foreground">
                   {formatDateShort(release.dueDate.toISOString())}
                 </span>
-                {badge ? (
-                  <span
-                    className="shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-medium"
-                    style={{ color: badge.color, backgroundColor: badge.bg }}
-                  >
-                    {release.badge}
-                  </span>
-                ) : null}
               </li>
             );
           })}

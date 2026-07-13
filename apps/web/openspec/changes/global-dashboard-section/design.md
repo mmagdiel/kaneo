@@ -61,7 +61,7 @@ This change adds a **Global** page that aggregates the data Kaneo already expose
 - `classifyTask(task, ctx): { status: "on_time" | "at_risk" | "delayed"; reason: string }` — implements the proposal's rules using `classifyColumn` and `ctx.isFinalColumnIds`. Pure: no `Date.now()`, no network, no React.
 - `classifyClient(tasks, ctx): { status, summary }` — worst of the task statuses.
 - `aggregatedRelease(tasks, ctx, isFinalColumnIds): Release[]` — filters to tasks with effective due date inside the current period AND `task.columnId NOT IN isFinalColumnIds`.
-- `aggregatedWorkload(tasks, templates, period): Workload[]` — counts per team member for the period, applies thresholds.
+- `aggregatedWorkload(tasks, templates, period, isFinalColumnIds): Workload[]` — counts per team member the **total number of tasks currently assigned** to them (no period filter, so it reflects the full workload snapshot) and the count of tasks **completed this period** (those whose `columnId` is in `isFinalColumnIds` AND whose `updatedAt` falls inside the period, used as a proxy for "moved-to-final" since the schema does not expose a dedicated completion timestamp). The caller passes the union of every project's isFinal column ids so the function does not need to know about per-project state.
 
 **Rationale:** Keeps the rules in one tested, reusable place so the same function can later drive Slack or notifications.
 
@@ -81,15 +81,23 @@ This change adds a **Global** page that aggregates the data Kaneo already expose
 - Add `activityType` to the task table. Rejected — backend change, out of scope.
 - Always show `Unknown`. Rejected — most tasks in the agency follow the hash convention, so parsing gives correct results in the common case.
 
-### D5. Single projects-with-tasks fetch, plus per-project column fetch
+### D5. Per-project `task/tasks/:projectId` fetch replaces the column-only fetch
 
-**Decision:** Reuse `useGetProjects({ workspaceId })`, which calls `GET /project?workspaceId=...` and returns all projects with their `tasks[]` already embedded. There is no need for a separate task fetch per project. For each project, additionally call `useGetColumns(projectId)` to learn which column has `isFinal: true`; aggregate the `isFinal` column ids into a single set keyed by `projectId` and pass it to `classifyTask` and `aggregatedRelease` via the `ctx.isFinalColumnIds` map.
+**Decision:** Reuse `useGetProjects({ workspaceId })` only to enumerate the project list (id + name). For each project, call `getTasks(projectId)` (`GET /task/tasks/:projectId`) once. That single response carries everything the dashboard needs:
 
-**Rationale:** The user-confirmed `/project` endpoint returns tasks in a single request, eliminating the N+1 task fetch. The column fetch is unavoidable because `isFinal` is the only signal that distinguishes a release column, and the project endpoint returns `"columns": []`.
+- Project metadata (`id`, `name`, `slug`, `icon`, ...).
+- `columns[]`, each with its `id`/`slug`, `isFinal` flag, and the tasks in that column. We aggregate the `isFinal` column ids into a `Set` keyed by `projectId` and pass it to `classifyTask` and `aggregatedRelease` via `ctx.isFinalColumnIds`.
+- `archivedTasks[]` and `plannedTasks[]` so those tasks flow into the dashboard alongside the columned ones.
+- Each task's `labels[]`, `externalLinks[]`, `assigneeName`/`assigneeId`/`assigneeImage` — fields the `/project` endpoint omits.
+
+During aggregation we tag every task with its column id (`{ ...task, columnId: column.id }`) so `classifyTask` and `aggregatedRelease` keep working without a signature change. Archived/planned tasks receive sentinel `columnId`s (`"archived"`, `"planned"`) so they are never treated as `isFinal`.
+
+**Rationale:** The original `/project?workspaceId=` response embedded basic tasks without `labels`, so the dashboard couldn't render tag chips or external-link badges. `/task/tasks/:projectId` returns the same shape the existing project board consumes (`ProjectWithTasks`), so it is already typed, already validated, and already in use elsewhere. By collapsing "fetch columns" and "fetch tasks" into one call we also drop one of the two `useQueries` calls per project.
 
 **Alternatives considered:**
 
-- Add a `/api/global/overview` endpoint. Rejected — out of scope (no backend changes).
+- Add a `/api/global/overview` endpoint. Rejected — out of scope (no backend changes), and the existing per-project endpoint is already comprehensive.
+- Keep `/column/:projectId` and add a separate fetch for `labels[]`. Rejected — the task endpoint already returns labels and also reorganises tasks by column, so adding a separate column fetch becomes pure overhead.
 - Skip column fetching and trust the canonical slug `done` as the release column. Rejected — the agency may rename `done` per project; `isFinal` is the only authoritative signal.
 
 ### D6. Color tokens added locally, not to global Tailwind config
@@ -125,7 +133,7 @@ The first match wins. Anything else returns `unknown`.
 ## Risks / Trade-offs
 
 - **Column rename breaks classification** → if the agency renames a column to a slug that contains none of the fuzzy-match keywords, that column's tasks fall into the `unknown` bucket. *Mitigation:* the `Pending Review` and `Releases This Week` sections simply don't show those tasks; the `Status by Client` card treats them as neutral. Documented in `classifyColumn` JSDoc.
-- **N+1 column fetch** → one column fetch per project to learn `isFinal`. *Mitigation:* React Query parallelizes the fetches; for ≤ 30 projects the wall clock is dominated by the projects-with-tasks fetch, not the columns. If this ever becomes a bottleneck, add a `/api/columns?workspaceId=...` endpoint in a later change.
+- **N+1 task fetch** → one `getTasks(projectId)` call per project. *Mitigation:* React Query parallelizes the fetches; for ≤ 30 projects the wall clock is dominated by the slowest single project, not the sum. Each response is page-size-50 by default and already covers all columns + archived + planned, so there is no extra round-trip.
 - **Activity hash parser is best-effort** → tasks with missing or non-conforming hashes render as `Unknown`. *Mitigation:* the dashboard does not break; the activity type is just shown as `Unknown` and the rest of the row still renders.
 - **Stale due-date semantics** → the proposal explicitly defines "no due date → last day of `spring_period`." That misclassifies brand-new tasks as already-late on day one. *Mitigation:* tasks with no due date AND no progress (still in `todo` with no start date) are excluded from classification.
 - **`follow-up_interno` is a hardcoded user id** → the team mapping lives in `activity-templates.json`. If Magdiel's Kaneo user id changes, every unassigned task falls off the workload view. *Mitigation:* documented in the function's JSDoc; a future change will move team config to a real config file.

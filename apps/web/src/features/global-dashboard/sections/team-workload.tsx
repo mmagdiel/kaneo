@@ -37,10 +37,12 @@ function TeamWorkload({ entries, isLoading }: TeamWorkloadProps) {
 
       <div className="space-y-2">
         {entries.map((entry) => {
-          const color = workloadHealthToken(entry.count, thresholds);
+          const color = workloadHealthToken(entry.assignedCount, thresholds);
           const fillPercent = Math.min(
             100,
-            Math.round((entry.count / thresholds.overloaded_danger) * 100),
+            Math.round(
+              (entry.assignedCount / thresholds.overloaded_danger) * 100,
+            ),
           );
           return (
             <div
@@ -54,9 +56,27 @@ function TeamWorkload({ entries, isLoading }: TeamWorkloadProps) {
                     {entry.description}
                   </p>
                 </div>
-                <span className="shrink-0 text-sm font-semibold tabular-nums">
-                  {entry.count}
-                </span>
+                <div className="flex shrink-0 items-baseline gap-3 tabular-nums">
+                  <span
+                    className="text-sm font-semibold"
+                    title={t("globalDashboard:labels.assigned", {
+                      defaultValue: "Total tasks assigned",
+                    })}
+                  >
+                    {entry.assignedCount}
+                  </span>
+                  <span
+                    className="text-xs text-muted-foreground"
+                    title={t("globalDashboard:labels.completedThisWeek", {
+                      defaultValue: "Completed this week",
+                    })}
+                  >
+                    {t("globalDashboard:labels.completedThisWeekShort", {
+                      defaultValue: "+{{count}} done",
+                      count: entry.completedCount,
+                    })}
+                  </span>
+                </div>
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                 <div

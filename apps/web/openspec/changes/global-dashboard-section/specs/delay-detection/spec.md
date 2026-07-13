@@ -127,16 +127,31 @@ The function MUST also return a `summary` object containing counts: `{ delayed: 
 
 ### Requirement: Workload aggregation
 
-`aggregatedWorkload(tasks, templates, period)` MUST return one entry per team member defined in `templates.team`. Each entry MUST contain:
+`aggregatedWorkload(tasks, templates, period, isFinalColumnIds)` MUST return one entry per team member defined in `templates.team`. Each entry MUST contain:
 
 - `userId`, `name`, `description` from the team map.
-- `count` = number of tasks whose effective assignee (after fallback) equals `userId` AND whose effective due date is within the current `spring_period`.
+- `assignedCount` = total number of tasks whose effective assignee (after `resolveAssignee` fallback to `follow-up_interno`) equals the member's `kaneo_user_id`. There is NO period filter on this count — it is the current workload snapshot, regardless of due date.
+- `completedCount` = number of those tasks that are **completed this period**, defined as: the task's `columnId` is in `isFinalColumnIds` AND `task.updatedAt` falls inside `[period.start, period.end]`. We use `updatedAt` as a proxy for the moment the task was moved to the final column because the schema does not expose a dedicated `completedAt`. Tasks without an `updatedAt` (or with `updatedAt` outside the period) are NOT counted toward `completedCount`.
+
+`isFinalColumnIds` is the union of every project's `isFinal` column ids, passed in by the caller so the function does not need to know about per-project state. Column ids are cuid2 strings and unique across projects in practice.
 
 The function MUST NOT apply overdue classification — it only counts tasks.
 
-#### Scenario: Counting per member
-- **WHEN** member A has 5 tasks (3 explicit assignee, 2 fallback) and member B has 1 task, all within the period
-- **THEN** the result contains `{ userId: A, count: 5 }` and `{ userId: B, count: 1 }`.
+#### Scenario: Counting assignments per member (no period filter)
+- **WHEN** member A has 5 tasks assigned (3 explicit, 2 fallback) and member B has 1 task, with no constraints on due date
+- **THEN** the result contains `{ userId: A, assignedCount: 5, completedCount: 0 }` and `{ userId: B, assignedCount: 1, completedCount: 0 }`.
+
+#### Scenario: Completed tasks counted only when in isFinal and updated in period
+- **WHEN** member A has 4 assigned tasks, of which 2 are in an isFinal column with `updatedAt` inside the current period, 1 is in an isFinal column with `updatedAt` outside the period, and 1 is not yet in an isFinal column
+- **THEN** the result for member A is `{ assignedCount: 4, completedCount: 2 }`.
+
+#### Scenario: Fallback assignee counts unassigned completions
+- **WHEN** a task is in an isFinal column, has `updatedAt` inside the period, and has no `userId` (so `resolveAssignee` returns the `follow-up_interno` member)
+- **THEN** the result for the `follow-up_interno` member has its `completedCount` incremented by one and its `assignedCount` incremented by one.
+
+#### Scenario: Tasks without updatedAt do not count toward completedCount
+- **WHEN** a task is in an isFinal column but has no `updatedAt`
+- **THEN** the task increments `assignedCount` but NOT `completedCount`.
 
 ### Requirement: Release aggregation
 

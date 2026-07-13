@@ -17,10 +17,10 @@
 			"kaneo_user_id": "2GCxzSryjgif27MaCmCu0BlSPgTNDGyJ",
 			"desc": "Recordings: photos, audio and video"
 		},
-		"follow-up_interno": {
+		"development": {
 			"name": "Magdiel",
 			"kaneo_user_id": "2GCxzSryjgif27MaCmCu0BlSPgTNDGyJ",
-			"desc": "Internal monitoring + web articles + developments"
+			"desc": "Web articles + developments"
 		},
 		"traffic": {
 			"name": "Luis",
@@ -42,10 +42,10 @@
 			"kaneo_user_id": "Qcdwfz2VbLhzFuuFBIZhlhWCwa1FdPT7",
 			"desc": "Senior animation and video editor"
 		},
-		"editor_junior": {
+		"follow-up_interno": {
 			"name": "Oscar",
 			"kaneo_user_id": "Qcdwfz2VbLhzFuusdfZhlhWCwa1FdPT7",
-			"desc": "Junior video editor"
+			"desc": "Internal monitoring & video editor"
 		},
 		"community_manager": {
 			"name": "Yenifer",

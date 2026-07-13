@@ -320,23 +320,31 @@ describe("aggregatedWorkload", () => {
     start: new Date(2026, 6, 6),
     end: new Date(2026, 6, 12, 23, 59, 59, 999),
   };
+  const isFinalColumnIds = new Set<string>(["col-final"]);
 
-  it("counts tasks per team member, applying the assignee fallback", () => {
+  it("counts tasks per team member, applying the assignee fallback (no period filter)", () => {
     const tasks = [
       buildTask({ id: "a", userId: "M-2", dueDate: period.end.toISOString() }),
       buildTask({ id: "b", userId: null, dueDate: period.end.toISOString() }),
       buildTask({ id: "c", userId: null, dueDate: period.end.toISOString() }),
       buildTask({ id: "d", userId: "M-2", dueDate: period.end.toISOString() }),
     ];
-    const result = aggregatedWorkload(tasks, templates, period);
+    const result = aggregatedWorkload(
+      tasks,
+      templates,
+      period,
+      isFinalColumnIds,
+    );
     const recording = result.find((entry) => entry.userId === "M-2");
     const internal = result.find((entry) => entry.userId === "M-1");
 
-    expect(recording?.count).toBe(2);
-    expect(internal?.count).toBe(2); // 2 unassigned via fallback.
+    expect(recording?.assignedCount).toBe(2);
+    expect(internal?.assignedCount).toBe(2); // 2 unassigned via fallback.
+    expect(recording?.completedCount).toBe(0);
+    expect(internal?.completedCount).toBe(0);
   });
 
-  it("excludes tasks whose due date is outside the period", () => {
+  it("counts tasks regardless of due date (no period filter on assignedCount)", () => {
     const tasks = [
       buildTask({
         id: "a",
@@ -349,8 +357,72 @@ describe("aggregatedWorkload", () => {
         dueDate: new Date(2026, 5, 1).toISOString(),
       }),
     ];
-    const result = aggregatedWorkload(tasks, templates, period);
-    expect(result.find((entry) => entry.userId === "M-2")?.count).toBe(0);
+    const result = aggregatedWorkload(
+      tasks,
+      templates,
+      period,
+      isFinalColumnIds,
+    );
+    expect(result.find((entry) => entry.userId === "M-2")?.assignedCount).toBe(
+      2,
+    );
+  });
+
+  it("counts completedCount only when the task is in an isFinal column and updatedAt is in the period", () => {
+    const inPeriodUpdate = new Date(2026, 6, 10, 12, 0, 0).toISOString();
+    const outOfPeriodUpdate = new Date(2026, 5, 1, 12, 0, 0).toISOString();
+
+    const tasks = [
+      // In isFinal, updated inside period → counted.
+      buildTask({
+        id: "a",
+        userId: "M-2",
+        columnId: "col-final",
+        updatedAt: inPeriodUpdate,
+      }),
+      // In isFinal, updated outside period → NOT counted as completed.
+      buildTask({
+        id: "b",
+        userId: "M-2",
+        columnId: "col-final",
+        updatedAt: outOfPeriodUpdate,
+      }),
+      // Not in isFinal → NOT counted as completed (but still assigned).
+      buildTask({
+        id: "c",
+        userId: "M-2",
+        columnId: "col-progress",
+        updatedAt: inPeriodUpdate,
+      }),
+      // In isFinal, updated inside period, no updatedAt → NOT counted.
+      buildTask({
+        id: "d",
+        userId: "M-2",
+        columnId: "col-final",
+        updatedAt: undefined,
+      }),
+      // Fallback assignee, completed inside period → counts for M-1.
+      buildTask({
+        id: "e",
+        userId: null,
+        columnId: "col-final",
+        updatedAt: inPeriodUpdate,
+      }),
+    ];
+    const result = aggregatedWorkload(
+      tasks,
+      templates,
+      period,
+      isFinalColumnIds,
+    );
+    const recording = result.find((entry) => entry.userId === "M-2");
+    const internal = result.find((entry) => entry.userId === "M-1");
+
+    expect(recording?.assignedCount).toBe(4); // a, b, c, d
+    expect(recording?.completedCount).toBe(1); // only a
+
+    expect(internal?.assignedCount).toBe(1); // e via fallback
+    expect(internal?.completedCount).toBe(1); // e
   });
 
   it("flags a member at-or-above overloaded_danger as red", () => {

@@ -3,21 +3,22 @@
 - [x] 1.1 Create `src/features/global-dashboard/lib/delay-detection.ts` exporting `resolveSpringPeriod`, `resolveAssignee`, `classifyColumn`, `classifyTask`, `classifyClient`, `aggregatedRelease`, `aggregatedWorkload` (pure functions — no `Date.now()`, no network, no React).
 - [x] 1.2 Create `src/features/global-dashboard/lib/activity-hash.ts` exporting `parseActivityHash` matching `^#([a-z0-9]{2,5})-` against `hash_prefix` values from `activity-templates.json`.
 - [x] 1.3 Create `src/features/global-dashboard/lib/health-tokens.ts` exporting the three palette constants (`HEALTH_OK = '#639922'`, `HEALTH_WARN = '#EF9F27'`, `HEALTH_CRIT = '#E24B4A'`).
-- [x] 1.4 Add unit tests colocated at `src/features/global-dashboard/**/*.test.ts` covering: `classifyColumn` priority order and unknown fallback; `classifyTask` for delayed / at-risk review / at-risk due-soon / on-time / isFinal / unknown; `resolveSpringPeriod` for weekly + monthly; `resolveAssignee` fallback; `classifyClient` worst-of rollup; `aggregatedWorkload` thresholds; `aggregatedRelease` isFinal exclusion; `parseActivityHash` valid + unknown + no-hash cases.
+- [x] 1.4 Add unit tests colocated at `src/features/global-dashboard/**/*.test.ts` covering: `classifyColumn` priority order and unknown fallback; `classifyTask` for delayed / at-risk review / at-risk due-soon / on-time / isFinal / unknown; `resolveSpringPeriod` for weekly + monthly; `resolveAssignee` fallback; `classifyClient` worst-of rollup; `aggregatedWorkload` `assignedCount` (no period filter), `completedCount` (isFinal column + `updatedAt` inside the period), fallback-assignee completion, and tasks-without-`updatedAt`; `aggregatedRelease` isFinal exclusion; `parseActivityHash` valid + unknown + no-hash cases.
 - [x] 1.5 Run `pnpm --filter @kaneo/web lint` and `pnpm --filter @kaneo/web test src/features/global-dashboard` until clean.
 
 ## 2. Data aggregation hook
 
 - [x] 2.1 Create `src/hooks/queries/global-dashboard/use-activity-templates.ts` wrapping the JSON import in `useQuery({ queryKey: ['activity-templates'], queryFn: () => activityTemplates, staleTime: Infinity })`.
-- [x] 2.2 Create `src/hooks/queries/global-dashboard/use-global-dashboard-data.ts` that calls `useGetProjects({ workspaceId })` for projects-with-tasks, then `useGetColumns(projectId)` per project to harvest `isFinal` column ids, and returns a single composed payload: `{ clients, pendingReviews, releases, workload, slackChannels }`.
-- [x] 2.3 Verify the existing `/project?workspaceId=` response includes `tasks[]` for every project and that `columns: []` is empty (so we know we need the per-project column fetch).
+- [x] 2.2 Create `src/hooks/queries/global-dashboard/use-global-dashboard-data.ts` that calls `useGetProjects({ workspaceId })` for the project list, then `useQueries(getTasks(projectId))` per project to get the full project payload (columns-with-tasks, `archivedTasks`, `plannedTasks`, plus each task's `labels[]` and `externalLinks[]`). The same response yields the project's `isFinal` column ids, so no separate column fetch is needed. Returns a single composed payload: `{ clients, pendingReviews, releases, workload, slackChannels }`.
+- [x] 2.3 Verify the existing `/project?workspaceId=` response includes `tasks[]` for every project and that `columns: []` is empty.
+- [x] 2.4 Switch the per-project data fetch from `/column/:projectId` to `/task/tasks/:projectId`. The task endpoint returns columns (with `isFinal`), `archivedTasks`, and `plannedTasks` in one response, plus per-task `labels[]`/`externalLinks[]` that the project endpoint omits. Aggregate tasks from `columns[].tasks + archivedTasks + plannedTasks`, tag each with its column id during aggregation, and feed the existing `delay-detection` classifier unchanged.
 
 ## 3. Page composition
 
 - [x] 3.1 Create `src/features/global-dashboard/sections/status-by-client.tsx` (grid + cards + badge + left border + click-to-board navigation; no placeholder tile).
 - [x] 3.2 Create `src/features/global-dashboard/sections/pending-review.tsx` (list of tasks sorted by `updatedAt` desc by default; uses `classifyColumn` to identify client-dependent state and `parseActivityHash` to check for `client_must_approve`).
 - [x] 3.3 Create `src/features/global-dashboard/sections/releases-this-week.tsx` (rows with the three status badges `Not Started` / `Editing` / `Reviewing`; filters out `isFinal` columns; uses `parseActivityHash` for the activity type; empty state).
-- [x] 3.4 Create `src/features/global-dashboard/sections/team-workload.tsx` (per-member horizontal bars using thresholds).
+- [x] 3.4 Create `src/features/global-dashboard/sections/team-workload.tsx` (per-member card showing `assignedCount` and `completedCount`, plus a horizontal bar driven by `assignedCount` using the configured thresholds).
 - [x] 3.5 Create `src/features/global-dashboard/sections/slack-panel.tsx` (static reference card).
 - [x] 3.6 Create `src/features/global-dashboard/index.tsx` that composes the five sections in vertical order inside a single page container.
 

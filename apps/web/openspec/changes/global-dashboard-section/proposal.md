@@ -12,7 +12,7 @@ The page is **scoped to the active workspace, across all projects** (named *Glob
   1. **Status by Client** — grid of one card per project, each showing the project name, task count, a short status line, a health badge, and a 4 px colored left border. Clicking a card navigates to that project's board inside the active workspace.
   2. **Pending Review** — list of tasks whose current column matches the **client-dependent** slug pattern (fuzzy-match: contains `review` or `block`) AND whose title hash indicates an activity with client approval.
   3. **Releases This Week** — list of tasks with a due date (or implicit delivery date) inside the current `spring_period` AND whose current column is **not** the project's `isFinal` column. Each row shows client, parsed activity hash, due date, and one of three status badges: `Editing`, `Reviewing`, `Not Started`.
-  4. **Team Workload** — horizontal card per team member showing task count for the week and a workload bar against `overloaded_warning` and `overloaded_danger`.
+  4. **Team Workload** — horizontal card per team member showing the **total number of tasks currently assigned** to them and **how many they completed this week**, plus a workload bar driven by the assigned count against `overloaded_warning` and `overloaded_danger`.
   5. **Slack Panel** — static reference card listing channel-to-event mappings.
 - Introduce a pure `delayDetection` module that classifies tasks as **On Time / At Risk / Delayed** and clients as the worst status of their tasks.
 - Apply the brand palette (`#639922` green, `#EF9F27` amber, `#E24B4A` red) consistently across status badges, left borders, and workload bars.
@@ -48,9 +48,8 @@ Task titles are formatted as `#HASH-SLUG-NUMBER` per the agency's hash conventio
 
 - **Frontend (apps/web)** — new route, one new entry under `NavMain`, new page component, new feature folder `src/features/global-dashboard/` containing components, hooks, the `delayDetection` pure module, and an `activityHash` parser.
 - **Data sources:**
-  - `GET /project?workspaceId=...` (existing) — returns all projects in the workspace, each with its `tasks[]` already embedded. **This single call replaces what would otherwise be N task fetches.** Columns are NOT included in this response (`"columns": []`) and must be fetched per project.
-  - `GET /column/:projectId` (existing) — fetched per project to identify which column is `isFinal`.
-  - `GET /workspace-user?workspaceId=...` or the existing `useMembers` hook for member resolution (optional; members are not strictly required because the team map lives in `activity-templates.json`).
+  - `GET /project?workspaceId=...` (existing) — returns the project list (id, name, icon, slug) for the active workspace. Used purely to enumerate projects; the embedded `tasks[]` is no longer consumed.
+  - `GET /task/tasks/:projectId` (existing) — fetched per project; returns the project's columns (with `isFinal`, `slug`, `tasks[]`), `archivedTasks[]`, `plannedTasks[]`, and each task's `labels[]` + `externalLinks[]`. This single per-project response replaces the prior column + basic-tasks pair and unlocks label/external-link rendering.
   - `apps/web/src/assets/activity-templates.json` for templates, team mapping, `spring_period`, `overloaded_warning`, `overloaded_danger`, and `hash_prefix` values.
   - *Note:* the original description references `team-config.json`; that file does not exist. Team mapping is read from `activity-templates.json`'s `team` object.
 - **No backend changes**, no new dependencies, no breaking changes.

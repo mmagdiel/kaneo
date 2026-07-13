@@ -123,24 +123,29 @@ If no releases match, the section MUST render an empty-state message ("No releas
 The `Team Workload` section MUST render one horizontal card per team member defined in `activity-templates.json` (`team` object). For each member, the card MUST display:
 
 - The member's display name.
-- The count of tasks currently assigned to that member (with the `follow-up_interno` fallback applied to unassigned tasks — see delay-detection spec).
-- A horizontal bar showing the relative workload.
+- The `assignedCount`: the **total number of tasks currently assigned** to the member, with the `follow-up_interno` fallback applied to unassigned tasks (see delay-detection spec). There is no period filter on this count.
+- The `completedCount`: how many of those tasks the member **completed this week** — tasks in the project's `isFinal` column whose `updatedAt` falls inside the current `spring_period` (see delay-detection spec).
+- A horizontal bar showing the relative workload, driven by `assignedCount` against `overloaded_danger`.
 
-The bar's color MUST follow the thresholds from `activity-templates.json`:
+The bar's color MUST follow the thresholds from `activity-templates.json`, applied to `assignedCount`:
 
-- Green (`#639922`) when the count is below `overloaded_warning`.
-- Amber (`#EF9F27`) when `overloaded_warning <= count < overloaded_danger`.
-- Red (`#E24B4A`) when `count >= overloaded_danger`.
+- Green (`#639922`) when `assignedCount` is below `overloaded_warning`.
+- Amber (`#EF9F27`) when `overloaded_warning <= assignedCount < overloaded_danger`.
+- Red (`#E24B4A`) when `assignedCount >= overloaded_danger`.
 
-The bar's fill width MUST be `min(100%, count / overloaded_danger * 100%)`.
+The bar's fill width MUST be `min(100%, assignedCount / overloaded_danger * 100%)`.
 
 #### Scenario: Member below warning
-- **WHEN** a member has 2 tasks assigned for the week and `overloaded_warning` is 4
-- **THEN** the bar is rendered green with a fill of `2 / 6 * 100%`.
+- **WHEN** a member has `assignedCount = 2` (with 1 of those `completedCount` this week) and `overloaded_warning` is 4
+- **THEN** the card shows the assigned and completed numbers, and the bar is rendered green with a fill of `2 / 6 * 100%`.
 
 #### Scenario: Member above danger
-- **WHEN** a member has 7 tasks and `overloaded_danger` is 6
-- **THEN** the bar is rendered red with a fill of `100%`.
+- **WHEN** a member has `assignedCount = 7` (with `completedCount = 2`) and `overloaded_danger` is 6
+- **THEN** the card shows the assigned and completed numbers, and the bar is rendered red with a fill of `100%`.
+
+#### Scenario: No completions yet this week
+- **WHEN** every team member has `completedCount = 0`
+- **THEN** each card renders the completed count as `0` and the bar is driven solely by `assignedCount`.
 
 ### Requirement: Slack reference panel
 

@@ -59,7 +59,8 @@ export type WorkloadEntry = {
   userId: string;
   name: string;
   description: string;
-  count: number;
+  assignedCount: number;
+  completedCount: number;
 };
 
 export type ReleaseBadge = "Not Started" | "Editing" | "Reviewing";
@@ -304,35 +305,58 @@ function cleanText(text: string): string {
 }
 
 /**
- * Build the per-team-member workload view for the active `spring_period`.
+ * Build the per-team-member workload view.
  *
- * Counts tasks whose effective assignee (after `resolveAssignee` fallback)
- * equals the member's `kaneo_user_id` AND whose effective due date falls
- * inside the period.
+ * Returns one entry per team member with two counts:
+ *
+ * - `assignedCount`: every task whose effective assignee (after the
+ *   `resolveAssignee` fallback) is the member, regardless of due date —
+ *   this is the current workload snapshot.
+ * - `completedCount`: subset of those tasks that have been **completed
+ *   this period** — i.e. moved into one of the project's `isFinal`
+ *   columns (`isFinalColumnIds`) AND whose `updatedAt` falls inside the
+ *   period. We use `updatedAt` as a proxy for the completion timestamp
+ *   because the schema does not expose a dedicated `completedAt`.
+ *
+ * `isFinalColumnIds` is the union of every project's final column ids;
+ * the caller builds it because the function itself is project-agnostic.
  */
 export function aggregatedWorkload(
   tasks: Task[],
   templates: TemplatesSubset,
   period: SpringPeriod,
+  isFinalColumnIds: ReadonlySet<string>,
 ): WorkloadEntry[] {
-  const counts = new Map<string, number>();
+  const assigned = new Map<string, number>();
+  const completed = new Map<string, number>();
 
   for (const task of tasks) {
     const assignee = resolveAssignee(task, templates);
     if (!assignee) continue;
 
-    const due = task.dueDate ? new Date(task.dueDate) : period.end;
-    if (due.getTime() < period.start.getTime()) continue;
-    if (due.getTime() > period.end.getTime()) continue;
+    assigned.set(assignee, (assigned.get(assignee) ?? 0) + 1);
 
-    counts.set(assignee, (counts.get(assignee) ?? 0) + 1);
+    if (
+      task.columnId &&
+      isFinalColumnIds.has(task.columnId) &&
+      task.updatedAt
+    ) {
+      const updatedAt = new Date(task.updatedAt).getTime();
+      if (
+        updatedAt >= period.start.getTime() &&
+        updatedAt <= period.end.getTime()
+      ) {
+        completed.set(assignee, (completed.get(assignee) ?? 0) + 1);
+      }
+    }
   }
 
   return Object.entries(templates.team).map(([roleKey, member]) => ({
     userId: member.kaneo_user_id,
     name: member.name,
     description: `${member.desc} (${cleanText(roleKey)})`,
-    count: counts.get(member.kaneo_user_id) ?? 0,
+    assignedCount: assigned.get(member.kaneo_user_id) ?? 0,
+    completedCount: completed.get(member.kaneo_user_id) ?? 0,
   }));
 }
 
