@@ -30,20 +30,18 @@ function TeamWorkload({ entries, isLoading }: TeamWorkloadProps) {
         </h2>
         <span className="text-xs text-muted-foreground">
           {t("globalDashboard:labels.thresholds", {
-            defaultValue: `Warn ≥ ${thresholds.overloaded_warning} · Danger ≥ ${thresholds.overloaded_danger}`,
+            defaultValue: `${thresholds.overloaded_danger}% <  Danger · ${thresholds.overloaded_warning}% < Warn`,
           })}
         </span>
       </header>
 
       <div className="space-y-2">
         {entries.map((entry) => {
-          const color = workloadHealthToken(entry.assignedCount, thresholds);
           const fillPercent = Math.min(
             100,
-            Math.round(
-              (entry.assignedCount / thresholds.overloaded_danger) * 100,
-            ),
+            Math.round((entry.completedCount / entry.assignedCount) * 100),
           );
+          const color = workloadHealthToken(fillPercent, thresholds);
           return (
             <div
               key={entry.userId}
@@ -60,20 +58,20 @@ function TeamWorkload({ entries, isLoading }: TeamWorkloadProps) {
                   <span
                     className="text-sm font-semibold"
                     title={t("globalDashboard:labels.assigned", {
-                      defaultValue: "Total tasks assigned",
+                      defaultValue: "Completed this week",
                     })}
                   >
-                    {entry.assignedCount}
+                    +{entry.completedCount}
                   </span>
                   <span
                     className="text-xs text-muted-foreground"
                     title={t("globalDashboard:labels.completedThisWeek", {
-                      defaultValue: "Completed this week",
+                      defaultValue: "Total tasks assigned",
                     })}
                   >
                     {t("globalDashboard:labels.completedThisWeekShort", {
-                      defaultValue: "+{{count}} done",
-                      count: entry.completedCount,
+                      defaultValue: "/{{count}} total",
+                      count: entry.assignedCount,
                     })}
                   </span>
                 </div>

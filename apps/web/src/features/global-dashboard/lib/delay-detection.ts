@@ -304,6 +304,9 @@ function cleanText(text: string): string {
   return text.replace(/_/g, " ");
 }
 
+const wordCapitalize = (value: string): string =>
+  value ? value.charAt(0).toUpperCase() + value.slice(1) : value;
+
 /**
  * Build the per-team-member workload view.
  *
@@ -354,7 +357,7 @@ export function aggregatedWorkload(
   return Object.entries(templates.team).map(([roleKey, member]) => ({
     userId: member.kaneo_user_id,
     name: member.name,
-    description: `${member.desc} (${cleanText(roleKey)})`,
+    description: `${member.desc} (${wordCapitalize(cleanText(roleKey))})`,
     assignedCount: assigned.get(member.kaneo_user_id) ?? 0,
     completedCount: completed.get(member.kaneo_user_id) ?? 0,
   }));
@@ -440,8 +443,8 @@ export function workloadHealthToken(
   count: number,
   templates: Pick<TemplatesSubset, "overloaded_warning" | "overloaded_danger">,
 ): HealthToken {
-  if (count >= templates.overloaded_danger) return HEALTH_CRIT;
-  if (count >= templates.overloaded_warning) return HEALTH_WARN;
+  if (count < templates.overloaded_danger) return HEALTH_CRIT;
+  if (count < templates.overloaded_warning) return HEALTH_WARN;
   return HEALTH_OK;
 }
 

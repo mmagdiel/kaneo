@@ -131,6 +131,7 @@ async function getTasks(projectId: string, options: GetTasksOptions = {}) {
     dueDate: taskTable.dueDate,
     position: taskTable.position,
     createdAt: taskTable.createdAt,
+    updatedAt: taskTable.updatedAt,
     userId: taskTable.userId,
     assigneeName: userTable.name,
     assigneeId: userTable.id,

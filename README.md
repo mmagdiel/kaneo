@@ -161,6 +161,7 @@ Check out [CONTRIBUTING.md](CONTRIBUTING.md) for the details on how to get invol
 ## Run docker on development
 
 docker compose -f compose.local.yml up --build
+npx biome check --write .
 
 ## License
 

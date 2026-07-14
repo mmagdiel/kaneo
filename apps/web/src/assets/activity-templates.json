@@ -9,17 +9,17 @@
 		"hash_note": "The system proposes the hash, but it can be edited. It is placed before the title of the parent activity and all its subtasks."
 	},
 	"spring_period": "weekly",
-	"overloaded_warning": 4,
-	"overloaded_danger": 6,
+	"overloaded_warning": 80,
+	"overloaded_danger": 40,
 	"team": {
 		"recording_manager": {
 			"name": "Johan",
-			"kaneo_user_id": "2GCxzSryjgif27MaCmCu0BlSPgTNDGyJ",
+			"kaneo_user_id": "PLACEHOLDER_JOHAN",
 			"desc": "Recordings: photos, audio and video"
 		},
 		"development": {
 			"name": "Magdiel",
-			"kaneo_user_id": "2GCxzSryjgif27MaCmCu0BlSPgTNDGyJ",
+			"kaneo_user_id": "HJM9LlgpgNqzQziwn1myKXap6erfFJhQ",
 			"desc": "Web articles + developments"
 		},
 		"traffic": {
