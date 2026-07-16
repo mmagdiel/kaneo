@@ -150,7 +150,11 @@
 			"oidcError": "OIDC 로그인에 실패했습니다",
 			"googleError": "Google 로그인에 실패했습니다",
 			"githubError": "GitHub 로그인에 실패했습니다",
-			"discordError": "Discord 로그인에 실패했습니다"
+			"discordError": "Discord 로그인에 실패했습니다",
+			"errors": {
+				"oauth_code_verification_failed": "OAuth verification failed. Please try again.",
+				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Registration is currently disabled. You need a valid invitation to create an account."
+			}
 		},
 		"providers": {
 			"google": "Google",
@@ -1651,6 +1655,36 @@
 			"searchActions": "작업 검색...",
 			"noActionsFound": "작업을 찾을 수 없습니다.",
 			"changeStatus": "상태 변경"
+		},
+		"activityCreation": {
+			"button": {
+				"disabledTooltip": {
+					"noProject": "Open a project to create an activity",
+					"noToDoColumn": "This project has no ToDo column. Add a column with slug `to-do` (and `isFinal: false`) to enable activity creation."
+				},
+				"label": "New activity",
+				"tooltip": "Create an activity from a template"
+			},
+			"dropdown": {
+				"activities": "Activities",
+				"generalActivities": "General activities"
+			},
+			"modal": {
+				"dateLabel": "Publication / delivery date",
+				"nameLabel": "Name",
+				"previewLabel": "Subtasks preview",
+				"submit": "Create activity",
+				"title": "Create {{name}}"
+			},
+			"modalityPicker": {
+				"description": "This activity has multiple production modes. Pick one to expand its subtask list.",
+				"title": "Pick a modality"
+			},
+			"toast": {
+				"clampedWarning": "{{count}} task(s) scheduled before today — moved to today.",
+				"createdCount": "Created {{count}} task(s)",
+				"error": "Failed to create activity"
+			}
 		}
 	},
 	"invitations": {
@@ -1689,7 +1723,8 @@
 				"complete": "완료",
 				"inProgress": "진행 중"
 			},
-			"noDueDate": "마감일 없음"
+			"noDueDate": "마감일 없음",
+			"emptyDescriptionReadOnly": "There are no projects in this workspace yet. Ask an admin to create one."
 		},
 		"search": {
 			"pageTitle": "검색",
@@ -1729,7 +1764,8 @@
 		"roles": {
 			"owner": "소유자",
 			"admin": "관리자",
-			"member": "멤버"
+			"member": "멤버",
+			"viewer": "Viewer"
 		},
 		"members": {
 			"pageTitle": "멤버",
@@ -1764,7 +1800,9 @@
 			"removeSuccess": "팀 멤버가 제거되었습니다",
 			"removeError": "팀 멤버 제거에 실패했습니다",
 			"cancelInviteSuccess": "초대가 취소되었습니다",
-			"cancelInviteError": "초대 취소에 실패했습니다"
+			"cancelInviteError": "초대 취소에 실패했습니다",
+			"roleUpdateError": "Failed to update role",
+			"roleUpdateSuccess": "Role updated"
 		}
 	},
 	"publicProject": {

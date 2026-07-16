@@ -150,7 +150,11 @@
 			"oidcError": "Échec de la connexion avec OIDC",
 			"googleError": "Échec de la connexion avec Google",
 			"githubError": "Échec de la connexion avec GitHub",
-			"discordError": "Échec de la connexion avec Discord"
+			"discordError": "Échec de la connexion avec Discord",
+			"errors": {
+				"oauth_code_verification_failed": "OAuth verification failed. Please try again.",
+				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Registration is currently disabled. You need a valid invitation to create an account."
+			}
 		},
 		"providers": {
 			"google": "Google",
@@ -1000,7 +1004,9 @@
 				"pr_merged": "PR Fusionné",
 				"issue_opened": "Problème Ouvert",
 				"issue_closed": "Problème Fermé"
-			}
+			},
+			"giteaHeading": "Gitea",
+			"giteaHint": "When a Gitea webhook event occurs, move the linked task to a column."
 		},
 		"externalLinks": {
 			"resources": "Ressources",
@@ -1649,6 +1655,36 @@
 			"searchActions": "Rechercher des actions...",
 			"noActionsFound": "Aucune action trouvée.",
 			"changeStatus": "Changer le statut"
+		},
+		"activityCreation": {
+			"button": {
+				"disabledTooltip": {
+					"noProject": "Open a project to create an activity",
+					"noToDoColumn": "This project has no ToDo column. Add a column with slug `to-do` (and `isFinal: false`) to enable activity creation."
+				},
+				"label": "New activity",
+				"tooltip": "Create an activity from a template"
+			},
+			"dropdown": {
+				"activities": "Activities",
+				"generalActivities": "General activities"
+			},
+			"modal": {
+				"dateLabel": "Publication / delivery date",
+				"nameLabel": "Name",
+				"previewLabel": "Subtasks preview",
+				"submit": "Create activity",
+				"title": "Create {{name}}"
+			},
+			"modalityPicker": {
+				"description": "This activity has multiple production modes. Pick one to expand its subtask list.",
+				"title": "Pick a modality"
+			},
+			"toast": {
+				"clampedWarning": "{{count}} task(s) scheduled before today — moved to today.",
+				"createdCount": "Created {{count}} task(s)",
+				"error": "Failed to create activity"
+			}
 		}
 	},
 	"invitations": {
@@ -1687,7 +1723,8 @@
 				"complete": "Terminé",
 				"inProgress": "En cours"
 			},
-			"noDueDate": "Pas de date d'échéance"
+			"noDueDate": "Pas de date d'échéance",
+			"emptyDescriptionReadOnly": "There are no projects in this workspace yet. Ask an admin to create one."
 		},
 		"search": {
 			"pageTitle": "Rechercher",
@@ -1727,7 +1764,8 @@
 		"roles": {
 			"owner": "Propriétaire",
 			"admin": "Admin",
-			"member": "Membre"
+			"member": "Membre",
+			"viewer": "Viewer"
 		},
 		"members": {
 			"pageTitle": "Membres",
@@ -1762,7 +1800,9 @@
 			"removeSuccess": "Membre de l'équipe supprimé avec succès",
 			"removeError": "Échec de la suppression du membre de l'équipe",
 			"cancelInviteSuccess": "Invitation annulée avec succès",
-			"cancelInviteError": "Échec de l'annulation de l'invitation"
+			"cancelInviteError": "Échec de l'annulation de l'invitation",
+			"roleUpdateError": "Failed to update role",
+			"roleUpdateSuccess": "Role updated"
 		}
 	},
 	"publicProject": {

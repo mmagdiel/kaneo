@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/menu";
 import labelColors from "@/constants/label-colors";
+import ActivityCreateButton from "@/features/activity-creation/components/activity-create-button";
 import {
   type BoardFilters,
   DUE_DATE_FILTER_VALUES,
@@ -667,6 +668,7 @@ export default function BoardToolbar({
               <Rows3 className="h-3 w-3" />
               {t("tasks:view.list")}
             </button>
+            <ActivityCreateButton project={project} />
           </div>
         </div>
       </div>

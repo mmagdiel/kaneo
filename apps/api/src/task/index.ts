@@ -22,6 +22,7 @@ import { requireWorkspacePermission } from "../utils/require-workspace-permissio
 import { workspaceAccess } from "../utils/workspace-access-middleware";
 import bulkUpdateTasks from "./controllers/bulk-update-tasks";
 import createTask from "./controllers/create-task";
+import createTasksBulk from "./controllers/create-tasks-bulk";
 import deleteTask from "./controllers/delete-task";
 import exportTasks from "./controllers/export-tasks";
 import getTask from "./controllers/get-task";
@@ -154,6 +155,67 @@ const task = new Hono<{
         operation,
         value,
         userId,
+      });
+
+      return c.json(result);
+    },
+  )
+  .post(
+    "/bulk-create/:projectId",
+    describeRoute({
+      operationId: "createTasksBulk",
+      tags: ["Tasks"],
+      description:
+        "Atomically create multiple tasks in a project. All tasks land in the project's 'to-do' column (canonical ToDo identifier; the slug is immutable so the column lookup survives operator renames of the column's display name). Returns 400 if the project has no such column.",
+      responses: {
+        200: {
+          description: "Tasks created successfully",
+          content: {
+            "application/json": {
+              schema: resolver(
+                v.object({
+                  created: v.array(taskSchema),
+                }),
+              ),
+            },
+          },
+        },
+        400: {
+          description:
+            "Project lacks a 'to-do' column with isFinal=false, or the tasks array is empty",
+        },
+      },
+    }),
+    validator("param", v.object({ projectId: v.string() })),
+    validator(
+      "json",
+      v.object({
+        tasks: v.pipe(
+          v.array(
+            v.object({
+              title: v.string(),
+              description: v.optional(v.string()),
+              userId: v.optional(v.string()),
+              priority: v.optional(v.string()),
+              startDate: v.optional(v.nullable(v.string())),
+              dueDate: v.optional(v.nullable(v.string())),
+            }),
+          ),
+          v.minLength(1, "tasks must contain at least one task"),
+        ),
+      }),
+    ),
+    workspaceAccess.fromProject("projectId"),
+    requireWorkspacePermission({ task: ["create"] }),
+    async (c) => {
+      const { projectId } = c.req.valid("param");
+      const { tasks } = c.req.valid("json");
+      const currentUserId = c.get("userId");
+
+      const result = await createTasksBulk({
+        projectId,
+        tasks,
+        currentUserId,
       });
 
       return c.json(result);

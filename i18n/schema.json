@@ -5572,6 +5572,77 @@
 						"operators"
 					]
 				},
+				"activityCreation": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"button": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"label": { "type": "string" },
+								"tooltip": { "type": "string" },
+								"disabledTooltip": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"noProject": { "type": "string" },
+										"noToDoColumn": { "type": "string" }
+									},
+									"required": ["noProject", "noToDoColumn"]
+								}
+							},
+							"required": ["label", "tooltip", "disabledTooltip"]
+						},
+						"dropdown": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"activities": { "type": "string" },
+								"generalActivities": { "type": "string" }
+							},
+							"required": ["activities", "generalActivities"]
+						},
+						"modalityPicker": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": { "type": "string" },
+								"description": { "type": "string" }
+							},
+							"required": ["title", "description"]
+						},
+						"modal": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": { "type": "string" },
+								"nameLabel": { "type": "string" },
+								"dateLabel": { "type": "string" },
+								"previewLabel": { "type": "string" },
+								"submit": { "type": "string" }
+							},
+							"required": [
+								"title",
+								"nameLabel",
+								"dateLabel",
+								"previewLabel",
+								"submit"
+							]
+						},
+						"toast": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"createdCount": { "type": "string" },
+								"clampedWarning": { "type": "string" },
+								"error": { "type": "string" }
+							},
+							"required": ["createdCount", "clampedWarning", "error"]
+						}
+					},
+					"required": ["button", "dropdown", "modalityPicker", "modal", "toast"]
+				},
 				"gantt": {
 					"type": "object",
 					"additionalProperties": false,

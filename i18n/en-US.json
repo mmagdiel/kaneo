@@ -1553,6 +1553,36 @@
 				"includeAnyOf": "include any of"
 			}
 		},
+		"activityCreation": {
+			"button": {
+				"label": "New activity",
+				"tooltip": "Create an activity from a template",
+				"disabledTooltip": {
+					"noProject": "Open a project to create an activity",
+					"noToDoColumn": "This project has no ToDo column. Add a column with slug `to-do` (and `isFinal: false`) to enable activity creation."
+				}
+			},
+			"dropdown": {
+				"activities": "Activities",
+				"generalActivities": "General activities"
+			},
+			"modalityPicker": {
+				"title": "Pick a modality",
+				"description": "This activity has multiple production modes. Pick one to expand its subtask list."
+			},
+			"modal": {
+				"title": "Create {{name}}",
+				"nameLabel": "Name",
+				"dateLabel": "Publication / delivery date",
+				"previewLabel": "Subtasks preview",
+				"submit": "Create activity"
+			},
+			"toast": {
+				"createdCount": "Created {{count}} task(s)",
+				"clampedWarning": "{{count}} task(s) scheduled before today — moved to today.",
+				"error": "Failed to create activity"
+			}
+		},
 		"gantt": {
 			"pageTitle": "{{name}} — Gantt",
 			"title": "Gantt Timeline",

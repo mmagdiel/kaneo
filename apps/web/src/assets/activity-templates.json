@@ -12,48 +12,47 @@
 	"overloaded_warning": 80,
 	"overloaded_danger": 40,
 	"team": {
-		"recording_manager": {
+		"manager": {
 			"name": "Johan",
-			"kaneo_user_id": "PLACEHOLDER_JOHAN",
+			"kaneo_user_id": "mt93k6yd02o72i6up7wbkl49",
 			"desc": "Recordings: photos, audio and video"
 		},
-		"development": {
+		"developer": {
 			"name": "Magdiel",
 			"kaneo_user_id": "HJM9LlgpgNqzQziwn1myKXap6erfFJhQ",
 			"desc": "Web articles + developments"
 		},
-		"traffic": {
+		"trafficker": {
 			"name": "Luis",
 			"kaneo_user_id": "S3WhF35BoXeDADY863tVaZx3RgBMO8l9",
 			"desc": "Paid traffic + development strategy (excluding CRM/Email)"
 		},
-		"creative_director": {
+		"creative": {
 			"name": "Santiago",
 			"kaneo_user_id": "8XKsCvRj6Ni7QA6PhMUtuRqUght99Vex",
 			"desc": "Content, quality, design/architecture of design"
 		},
-		"visual_designer": {
+		"designer": {
 			"name": "Angelo",
 			"kaneo_user_id": "ze0HJRHK4JeFytEtZ1So4pYobJ509os2",
 			"desc": "Covers, posts, carousels, UI/UX"
 		},
-		"editor_senior": {
+		"editor": {
 			"name": "Manuel",
 			"kaneo_user_id": "Qcdwfz2VbLhzFuuFBIZhlhWCwa1FdPT7",
 			"desc": "Senior animation and video editor"
 		},
-		"follow-up_interno": {
+		"follow_up": {
 			"name": "Oscar",
 			"kaneo_user_id": "Qcdwfz2VbLhzFuusdfZhlhWCwa1FdPT7",
 			"desc": "Internal monitoring & video editor"
 		},
-		"community_manager": {
+		"community": {
 			"name": "Yenifer",
 			"kaneo_user_id": "iWzjYFnFxkmDe0KtNcc0yOiekMv9PZL8",
 			"desc": "Customer communication + Email/CRM strategy"
 		}
 	},
-
 	"columns": {
 		"todo": "To Do",
 		"in_progress": "In Progress",
@@ -68,7 +67,7 @@
 		"content_web": ["web_article"],
 		"marca": ["branding"],
 		"publicidad": ["ad_campaign"],
-		"Developments": [
+		"developments": [
 			"landing",
 			"ecommerce",
 			"chatbot",
@@ -77,7 +76,7 @@
 			"crm",
 			"funnel"
 		],
-		"relacion_cliente": [
+		"customer_relationship": [
 			"ordinary_follow-up",
 			"organic_report",
 			"payment_report",
@@ -86,7 +85,6 @@
 			"intro_development"
 		]
 	},
-
 	"activity_types": [
 		{
 			"id": "reel",
@@ -98,64 +96,63 @@
 			"has_modality": true,
 			"modalities": {
 				"on_site": {
-					"label": "on_site (la agencia graba)",
+					"label": "on_site (the agency records)",
 					"subtasks": [
-						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["script"]
-						},
 						{
 							"id": "script",
 							"name": "✍️ Script",
-							"role": "content",
+							"role": "creative",
 							"duration_days": 2,
 							"client_must_approve": true,
+							"blocks": ["follow-up"]
+						},
+						{
+							"id": "follow-up",
+							"name": "📤 Recording follow-up",
+							"role": "client_rel",
+							"duration_days": 2,
 							"blocks": ["preproduction"]
 						},
 						{
 							"id": "preproduction",
 							"name": "🎬 Pre-production",
-							"role": "recording",
+							"role": "creative",
 							"duration_days": 1,
 							"blocks": ["recording"]
 						},
 						{
 							"id": "recording",
 							"name": "📹 Recording day",
-							"role": "recording",
+							"role": "manager",
 							"duration_days": 1,
 							"blocks": ["edition"]
 						},
 						{
 							"id": "edition",
 							"name": "🎞️ Edition",
-							"role": "edition_senior",
-							"role_overridable": ["junior_edition"],
+							"role": "editor",
+							"role_overridable": ["follow_up"],
 							"duration_days": 3,
 							"blocks": ["frontpage"]
 						},
 						{
 							"id": "frontpage",
 							"name": "🎨 Frontpage",
-							"role": "design",
+							"role": "designer",
 							"duration_days": 1,
 							"blocks": ["caption"]
 						},
 						{
 							"id": "caption",
 							"name": "📝 Caption",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -163,28 +160,19 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
 					]
 				},
-
 				"distance": {
 					"label": "A distance (el cliente graba)",
 					"subtasks": [
 						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["script"]
-						},
-						{
 							"id": "script",
 							"name": "✍️ Script",
-							"role": "content",
+							"role": "creative",
 							"duration_days": 2,
 							"client_must_approve": true,
 							"blocks": ["follow-up"]
@@ -199,14 +187,14 @@
 						{
 							"id": "recepcion",
 							"name": "📥 Reception and review of materials",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["edition"]
 						},
 						{
 							"id": "edition",
 							"name": "🎞️ Edition",
-							"role": "edition_senior",
+							"role": "editor",
 							"role_overridable": ["junior_edition"],
 							"duration_days": 3,
 							"blocks": ["frontpage"]
@@ -214,21 +202,21 @@
 						{
 							"id": "frontpage",
 							"name": "🎨 Frontpage",
-							"role": "design",
+							"role": "designer",
 							"duration_days": 1,
 							"blocks": ["caption"]
 						},
 						{
 							"id": "caption",
 							"name": "📝 Caption",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -236,7 +224,7 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
@@ -244,7 +232,6 @@
 				}
 			}
 		},
-
 		{
 			"id": "carousel",
 			"name": "Carousel",
@@ -258,46 +245,45 @@
 					"label": "on_site (photo shoot)",
 					"subtasks": [
 						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["script"]
-						},
-						{
 							"id": "script",
 							"name": "✍️ Script / Copy",
-							"role": "content",
+							"role": "community",
 							"duration_days": 2,
 							"client_must_approve": true,
+							"blocks": ["follow-up"]
+						},
+						{
+							"id": "follow-up",
+							"name": "📤 Recording follow-up",
+							"role": "client_rel",
+							"duration_days": 2,
 							"blocks": ["session"]
 						},
 						{
 							"id": "session",
 							"name": "📸 Sesión fotográfica",
-							"role": "recording",
+							"role": "manager",
 							"duration_days": 1,
 							"blocks": ["design"]
 						},
 						{
 							"id": "design",
 							"name": "🎨 Design de slides",
-							"role": "design",
+							"role": "designer",
 							"duration_days": 2,
 							"blocks": ["caption"]
 						},
 						{
 							"id": "caption",
 							"name": "📝 Caption",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -305,36 +291,34 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
 					]
 				},
-
 				"distance": {
 					"label": "A distance (the client sends material)",
 					"subtasks": [
 						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["script"]
-						},
-						{
 							"id": "script",
 							"name": "✍️ Script / Copy",
-							"role": "content",
+							"role": "community",
 							"duration_days": 2,
 							"client_must_approve": true,
+							"blocks": ["follow-up"]
+						},
+						{
+							"id": "follow-up",
+							"name": "📤 Recording follow-up",
+							"role": "client_rel",
+							"duration_days": 2,
 							"blocks": ["recepcion"]
 						},
 						{
 							"id": "recepcion",
 							"name": "📥 Recepción de material",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["design"]
 						},
@@ -348,14 +332,14 @@
 						{
 							"id": "caption",
 							"name": "📝 Caption",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -363,7 +347,7 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
@@ -371,7 +355,6 @@
 				}
 			}
 		},
-
 		{
 			"id": "post",
 			"name": "Post",
@@ -385,38 +368,30 @@
 					"label": "on_site (photo shoot)",
 					"subtasks": [
 						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["session"]
-						},
-						{
 							"id": "session",
 							"name": "📸 Session fotográfica",
-							"role": "recording",
+							"role": "manager",
 							"duration_days": 1,
 							"blocks": ["design"]
 						},
 						{
 							"id": "design",
 							"name": "🎨 Post design",
-							"role": "design",
+							"role": "designer",
 							"duration_days": 1,
 							"blocks": ["caption"]
 						},
 						{
 							"id": "caption",
 							"name": "📝 Caption",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -424,42 +399,33 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
 					]
 				},
-
 				"distance": {
 					"label": "A distance (the client sends material)",
 					"subtasks": [
 						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["design"]
-						},
-						{
 							"id": "design",
 							"name": "🎨 Post design",
-							"role": "design",
+							"role": "designer",
 							"duration_days": 1,
 							"blocks": ["caption"]
 						},
 						{
 							"id": "caption",
 							"name": "📝 Caption",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -467,7 +433,7 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
@@ -475,7 +441,6 @@
 				}
 			}
 		},
-
 		{
 			"id": "story",
 			"name": "Story",
@@ -489,31 +454,23 @@
 					"label": "on_site",
 					"subtasks": [
 						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["captura"]
-						},
-						{
 							"id": "captura",
 							"name": "📸 Captura (foto/video)",
-							"role": "recording",
+							"role": "manager",
 							"duration_days": 1,
 							"blocks": ["mounting"]
 						},
 						{
 							"id": "mounting",
 							"name": "🎨 Design / mounting",
-							"role": "design",
+							"role": "designer",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -521,42 +478,33 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
 					]
 				},
-
 				"distance": {
 					"label": "A distance",
 					"subtasks": [
 						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["recepcion"]
-						},
-						{
 							"id": "recepcion",
 							"name": "📥 Recepción de material",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["mounting"]
 						},
 						{
 							"id": "mounting",
 							"name": "🎨 Design / mounting",
-							"role": "design",
+							"role": "designer",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -564,7 +512,7 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
@@ -572,7 +520,6 @@
 				}
 			}
 		},
-
 		{
 			"id": "long_video",
 			"name": "Long Video (YouTube)",
@@ -586,17 +533,9 @@
 					"label": "on_site (la agencia graba)",
 					"subtasks": [
 						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["script"]
-						},
-						{
 							"id": "script",
 							"name": "✍️ script",
-							"role": "content",
+							"role": "creative",
 							"duration_days": 2,
 							"client_must_approve": true,
 							"blocks": ["preproduction"]
@@ -604,21 +543,21 @@
 						{
 							"id": "preproduction",
 							"name": "🎬 Pre-producción",
-							"role": "recording",
+							"role": "creative",
 							"duration_days": 1,
 							"blocks": ["recording"]
 						},
 						{
 							"id": "recording",
 							"name": "📹 Día de grabación",
-							"role": "recording",
+							"role": "manager",
 							"duration_days": 1,
 							"blocks": ["edition"]
 						},
 						{
 							"id": "edition",
 							"name": "🎞️ Video editing",
-							"role": "edition_senior",
+							"role": "editor",
 							"role_overridable": ["junior_edition"],
 							"duration_days": 5,
 							"blocks": ["animation"]
@@ -626,28 +565,28 @@
 						{
 							"id": "animation",
 							"name": "🎬 Animationes / motion",
-							"role": "edition_senior",
+							"role": "editor",
 							"duration_days": 2,
 							"blocks": ["miniature"]
 						},
 						{
 							"id": "miniature",
 							"name": "🎨 Thumbnail",
-							"role": "design",
+							"role": "designer",
 							"duration_days": 1,
 							"blocks": ["descripcion"]
 						},
 						{
 							"id": "descripcion",
 							"name": "📝 Descripción + title",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -655,28 +594,19 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
 					]
 				},
-
 				"distance": {
 					"label": "A distance (el cliente graba)",
 					"subtasks": [
 						{
-							"id": "brief",
-							"name": "📋 Brief",
-							"role": null,
-							"duration_days": 1,
-							"client_must_submit": true,
-							"blocks": ["script"]
-						},
-						{
 							"id": "script",
 							"name": "✍️ script",
-							"role": "content",
+							"role": "creative",
 							"duration_days": 2,
 							"client_must_approve": true,
 							"blocks": ["follow-up"]
@@ -691,14 +621,14 @@
 						{
 							"id": "recepcion",
 							"name": "📥 Reception and review of content",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["edition"]
 						},
 						{
 							"id": "edition",
 							"name": "🎞️ Video editing",
-							"role": "edition_senior",
+							"role": "editor",
 							"role_overridable": ["junior_edition"],
 							"duration_days": 5,
 							"blocks": ["animation"]
@@ -706,28 +636,28 @@
 						{
 							"id": "animation",
 							"name": "🎬 Animationes / motion",
-							"role": "edition_senior",
+							"role": "editor",
 							"duration_days": 2,
 							"blocks": ["miniature"]
 						},
 						{
 							"id": "miniature",
 							"name": "🎨 Thumbnail",
-							"role": "design",
+							"role": "designer",
 							"duration_days": 1,
 							"blocks": ["descripcion"]
 						},
 						{
 							"id": "descripcion",
 							"name": "📝 Descripción + title",
-							"role": "content",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": ["revision"]
 						},
 						{
 							"id": "revision",
 							"name": "👁️ Final content review",
-							"role": null,
+							"role": "client_rel",
 							"duration_days": 1,
 							"client_must_approve": true,
 							"blocks": ["publication"]
@@ -735,7 +665,7 @@
 						{
 							"id": "publication",
 							"name": "🚀 Publication",
-							"role": "client_rel",
+							"role": "community",
 							"duration_days": 1,
 							"blocks": []
 						}
@@ -743,7 +673,6 @@
 				}
 			}
 		},
-
 		{
 			"id": "web_article",
 			"name": "Web Article",
@@ -754,45 +683,37 @@
 			"has_modality": false,
 			"subtasks": [
 				{
-					"id": "brief",
-					"name": "📋 Brief",
-					"role": null,
-					"duration_days": 1,
-					"client_must_submit": true,
-					"blocks": ["investigation"]
-				},
-				{
 					"id": "investigation",
 					"name": "🔎 Investigation + keywords",
-					"role": "follow-up_interno",
+					"role": "creative",
 					"duration_days": 2,
 					"blocks": ["drafting"]
 				},
 				{
 					"id": "drafting",
 					"name": "✍️ Redacción del artículo",
-					"role": "follow-up_interno",
+					"role": "creative",
 					"duration_days": 3,
 					"blocks": ["images"]
 				},
 				{
 					"id": "images",
-					"name": "🎨 Imágenes / gráficos",
-					"role": "design",
+					"name": "🎨 Images / graphics",
+					"role": "designer",
 					"duration_days": 1,
 					"blocks": ["layout"]
 				},
 				{
 					"id": "layout",
-					"name": "🌐 Maquetación web",
-					"role": "follow-up_interno",
+					"name": "🌐 Web layout",
+					"role": "developer",
 					"duration_days": 1,
 					"blocks": ["revision"]
 				},
 				{
 					"id": "revision",
-					"name": "👁️ Revisión final del cliente",
-					"role": null,
+					"name": "👁️ Final customer review",
+					"role": "client_rel",
 					"duration_days": 1,
 					"client_must_approve": true,
 					"blocks": ["publication"]
@@ -800,13 +721,12 @@
 				{
 					"id": "publication",
 					"name": "🚀 Publication",
-					"role": "follow-up_interno",
+					"role": "community",
 					"duration_days": 1,
 					"blocks": []
 				}
 			]
 		},
-
 		{
 			"id": "branding",
 			"name": "Branding",
@@ -818,8 +738,8 @@
 			"subtasks": [
 				{
 					"id": "brief",
-					"name": "📋 Brief de marca",
-					"role": null,
+					"name": "📋 Brand brief",
+					"role": "creative",
 					"duration_days": 1,
 					"client_must_submit": true,
 					"blocks": ["strategy"]
@@ -827,7 +747,7 @@
 				{
 					"id": "strategy",
 					"name": "🧠 Brand strategy",
-					"role": "content",
+					"role": "community",
 					"duration_days": 3,
 					"client_must_approve": true,
 					"blocks": ["design"]
@@ -835,14 +755,14 @@
 				{
 					"id": "design",
 					"name": "🎨 Identity Design",
-					"role": "design",
+					"role": "designer",
 					"duration_days": 7,
 					"blocks": ["revision"]
 				},
 				{
 					"id": "revision",
 					"name": "👁️ Customer review",
-					"role": null,
+					"role": "client_rel",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["delivery"]
@@ -850,13 +770,12 @@
 				{
 					"id": "delivery",
 					"name": "📦 Content delivery ",
-					"role": "design",
+					"role": "designer",
 					"duration_days": 1,
 					"blocks": []
 				}
 			]
 		},
-
 		{
 			"id": "ad_campaign",
 			"name": "AD Campaign (Meta Ads)",
@@ -870,8 +789,8 @@
 			"subtasks": [
 				{
 					"id": "brief",
-					"name": "📋 Brief de campaña",
-					"role": null,
+					"name": "📋 Campaign brief",
+					"role": "creative",
 					"duration_days": 1,
 					"client_must_submit": true,
 					"blocks": ["strategy"]
@@ -879,50 +798,49 @@
 				{
 					"id": "strategy",
 					"name": "🧠 strategy + segmentation",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["define"]
 				},
 				{
 					"id": "define",
-					"name": "🧩 define content necesario",
-					"role": "traffic",
+					"name": "🧩 define content necessary",
+					"role": "trafficker",
 					"duration_days": 1,
 					"blocks": ["content"]
 				},
 				{
 					"id": "content",
-					"name": "🎬 Piezas de content",
-					"role": "traffic",
+					"name": "🎬 Parts de content",
+					"role": "trafficker",
 					"duration_days": 1,
 					"is_content_placeholder": true,
 					"blocks": ["copy"]
 				},
 				{
 					"id": "copy",
-					"name": "✍️ Copy del anuncio",
-					"role": "traffic",
+					"name": "✍️ Copy del ads",
+					"role": "trafficker",
 					"duration_days": 1,
 					"blocks": ["release"]
 				},
 				{
 					"id": "release",
 					"name": "🚀 release en Meta Ads",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 1,
 					"blocks": ["follow-up"]
 				},
 				{
 					"id": "follow-up",
-					"name": "📊 follow-up y optimización",
-					"role": "traffic",
+					"name": "📊 follow-up y optimization",
+					"role": "trafficker",
 					"duration_days": 3,
 					"blocks": []
 				}
 			]
 		},
-
 		{
 			"id": "landing",
 			"name": "Landing Page",
@@ -935,7 +853,7 @@
 				{
 					"id": "brief",
 					"name": "📋 Brief",
-					"role": null,
+					"role": "creative",
 					"duration_days": 1,
 					"client_must_submit": true,
 					"blocks": ["strategy"]
@@ -943,7 +861,7 @@
 				{
 					"id": "strategy",
 					"name": "🧠 strategy + structure",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["design"]
@@ -951,7 +869,7 @@
 				{
 					"id": "design",
 					"name": "🎨 Design UI/UX",
-					"role": "content",
+					"role": "designer",
 					"duration_days": 3,
 					"client_must_approve": true,
 					"blocks": ["copy"]
@@ -959,28 +877,28 @@
 				{
 					"id": "copy",
 					"name": "✍️ Landing page copy",
-					"role": "content",
+					"role": "community",
 					"duration_days": 1,
 					"blocks": ["development"]
 				},
 				{
 					"id": "development",
 					"name": "⚙️ Development",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 4,
 					"blocks": ["internal_review"]
 				},
 				{
 					"id": "internal_review",
 					"name": "🔍 Internal review",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 1,
 					"blocks": ["revision"]
 				},
 				{
 					"id": "revision",
 					"name": "👁️ Customer review",
-					"role": null,
+					"role": "client_rel",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["deployment"]
@@ -988,13 +906,12 @@
 				{
 					"id": "deployment",
 					"name": "🚀 Deployment",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 1,
 					"blocks": []
 				}
 			]
 		},
-
 		{
 			"id": "ecommerce",
 			"name": "Ecommerce",
@@ -1007,7 +924,7 @@
 				{
 					"id": "brief",
 					"name": "📋 Brief",
-					"role": null,
+					"role": "creative",
 					"duration_days": 1,
 					"client_must_submit": true,
 					"blocks": ["strategy"]
@@ -1015,7 +932,7 @@
 				{
 					"id": "strategy",
 					"name": "🧠 Strategy",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["design"]
@@ -1023,7 +940,7 @@
 				{
 					"id": "design",
 					"name": "🎨 Arquitectura + Design UI/UX",
-					"role": "content",
+					"role": "designer",
 					"duration_days": 4,
 					"client_must_approve": true,
 					"blocks": ["development"]
@@ -1031,28 +948,28 @@
 				{
 					"id": "development",
 					"name": "⚙️ Store development",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 7,
 					"blocks": ["payments"]
 				},
 				{
 					"id": "payments",
 					"name": "💳 Payments integration + catalog",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 3,
 					"blocks": ["internal_review"]
 				},
 				{
 					"id": "internal_review",
 					"name": "🔍 Internal review",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 1,
 					"blocks": ["revision"]
 				},
 				{
 					"id": "revision",
 					"name": "👁️ Customer review",
-					"role": null,
+					"role": "client_rel",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["deployment"]
@@ -1060,13 +977,12 @@
 				{
 					"id": "deployment",
 					"name": "🚀 Deployment",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 1,
 					"blocks": []
 				}
 			]
 		},
-
 		{
 			"id": "chatbot",
 			"name": "Chatbot",
@@ -1079,7 +995,7 @@
 				{
 					"id": "brief",
 					"name": "📋 Brief",
-					"role": null,
+					"role": "creative",
 					"duration_days": 1,
 					"client_must_submit": true,
 					"blocks": ["flows"]
@@ -1087,7 +1003,7 @@
 				{
 					"id": "flows",
 					"name": "🧠 Design de flows",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["structure"]
@@ -1095,7 +1011,7 @@
 				{
 					"id": "structure",
 					"name": "🎨 Structure / integration UX",
-					"role": "content",
+					"role": "designer",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["development"]
@@ -1103,21 +1019,21 @@
 				{
 					"id": "development",
 					"name": "⚙️ Development e integration",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 5,
 					"blocks": ["internal_review"]
 				},
 				{
 					"id": "internal_review",
 					"name": "🔍 Internal review",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 1,
 					"blocks": ["revision"]
 				},
 				{
 					"id": "revision",
 					"name": "👁️ Customer review",
-					"role": null,
+					"role": "client_rel",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["deployment"]
@@ -1125,13 +1041,12 @@
 				{
 					"id": "deployment",
 					"name": "🚀 Deployment",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 1,
 					"blocks": []
 				}
 			]
 		},
-
 		{
 			"id": "asesor_virtual",
 			"name": "Asesor Virtual",
@@ -1144,7 +1059,7 @@
 				{
 					"id": "brief",
 					"name": "📋 Brief",
-					"role": null,
+					"role": "creative",
 					"duration_days": 1,
 					"client_must_submit": true,
 					"blocks": ["flows"]
@@ -1152,7 +1067,7 @@
 				{
 					"id": "flows",
 					"name": "🧠 Flows + knowledge base",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 3,
 					"client_must_approve": true,
 					"blocks": ["structure"]
@@ -1160,7 +1075,7 @@
 				{
 					"id": "structure",
 					"name": "🎨 Structure / integration UX",
-					"role": "content",
+					"role": "designer",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["development"]
@@ -1168,21 +1083,21 @@
 				{
 					"id": "development",
 					"name": "⚙️ Development e integration",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 5,
 					"blocks": ["internal_review"]
 				},
 				{
 					"id": "internal_review",
 					"name": "🔍 Internal review",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 1,
 					"blocks": ["revision"]
 				},
 				{
 					"id": "revision",
 					"name": "👁️ Customer review",
-					"role": null,
+					"role": "client_rel",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["deployment"]
@@ -1190,13 +1105,12 @@
 				{
 					"id": "deployment",
 					"name": "🚀 Deployment",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 1,
 					"blocks": []
 				}
 			]
 		},
-
 		{
 			"id": "email_marketing",
 			"name": "Email Marketing",
@@ -1210,7 +1124,7 @@
 				{
 					"id": "brief",
 					"name": "📋 Brief",
-					"role": null,
+					"role": "creative",
 					"duration_days": 1,
 					"client_must_submit": true,
 					"blocks": ["strategy"]
@@ -1218,7 +1132,7 @@
 				{
 					"id": "strategy",
 					"name": "🧠 Strategy + segmentation",
-					"role": "client_rel",
+					"role": "creative",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["design"]
@@ -1226,35 +1140,35 @@
 				{
 					"id": "design",
 					"name": "🎨 Templates Design",
-					"role": "design",
+					"role": "designer",
 					"duration_days": 2,
 					"blocks": ["copy"]
 				},
 				{
 					"id": "copy",
 					"name": "✍️ Copy of the emails",
-					"role": "content",
+					"role": "community",
 					"duration_days": 1,
 					"blocks": ["mounting"]
 				},
 				{
 					"id": "mounting",
 					"name": "⚙️ Platform mounting",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 1,
 					"blocks": ["internal_review"]
 				},
 				{
 					"id": "internal_review",
 					"name": "🔍 Internal review",
-					"role": "client_rel",
+					"role": "community",
 					"duration_days": 1,
 					"blocks": ["revision"]
 				},
 				{
 					"id": "revision",
 					"name": "👁️ Customer review",
-					"role": null,
+					"role": "client_rel",
 					"duration_days": 1,
 					"client_must_approve": true,
 					"blocks": ["shipment"]
@@ -1262,13 +1176,12 @@
 				{
 					"id": "shipment",
 					"name": "🚀Shipping / Activation",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 1,
 					"blocks": []
 				}
 			]
 		},
-
 		{
 			"id": "crm",
 			"name": "CRM",
@@ -1282,66 +1195,65 @@
 				{
 					"id": "brief",
 					"name": "📋 Brief",
-					"role": null,
+					"role": "creative",
 					"duration_days": 1,
 					"client_must_submit": true,
-					"blocks": ["etapas"]
+					"blocks": ["stages"]
 				},
 				{
-					"id": "etapas",
-					"name": "🧠 Design de procesos + etapas",
-					"role": "client_rel",
+					"id": "stages",
+					"name": "🧠 Design de process + stages",
+					"role": "community",
 					"duration_days": 3,
 					"client_must_approve": true,
 					"blocks": ["structure"]
 				},
 				{
 					"id": "structure",
-					"name": "🎨 structure / configuración UX",
-					"role": "content",
+					"name": "🎨 structure / UX configuration",
+					"role": "design",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["config"]
 				},
 				{
 					"id": "config",
-					"name": "⚙️ Configuración e integration",
-					"role": "development",
+					"name": "⚙️ Configuration e integration",
+					"role": "developer",
 					"duration_days": 4,
 					"blocks": ["pruebas"]
 				},
 				{
 					"id": "pruebas",
 					"name": "🧪 Testing + data loading",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 2,
 					"blocks": ["internal_review"]
 				},
 				{
 					"id": "internal_review",
 					"name": "🔍 Internal review",
-					"role": "client_rel",
+					"role": "community",
 					"duration_days": 1,
 					"blocks": ["revision"]
 				},
 				{
 					"id": "revision",
 					"name": "👁️ Customer review",
-					"role": null,
+					"role": "client_rel",
 					"duration_days": 2,
 					"client_must_approve": true,
-					"blocks": ["marcha"]
+					"blocks": ["march"]
 				},
 				{
-					"id": "marcha",
-					"name": "🚀 Puesta en marcha",
-					"role": "development",
+					"id": "march",
+					"name": "🚀 Putting into march",
+					"role": "developer",
 					"duration_days": 1,
 					"blocks": []
 				}
 			]
 		},
-
 		{
 			"id": "funnel",
 			"name": "Funnel de Venta",
@@ -1354,7 +1266,7 @@
 				{
 					"id": "brief",
 					"name": "📋 Brief",
-					"role": null,
+					"role": "creative",
 					"duration_days": 1,
 					"client_must_submit": true,
 					"blocks": ["strategy"]
@@ -1362,7 +1274,7 @@
 				{
 					"id": "strategy",
 					"name": "🧠 Funnel strategy",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["design"]
@@ -1370,7 +1282,7 @@
 				{
 					"id": "design",
 					"name": "🎨 Design / step structure",
-					"role": "content",
+					"role": "community",
 					"duration_days": 3,
 					"client_must_approve": true,
 					"blocks": ["copy"]
@@ -1378,28 +1290,28 @@
 				{
 					"id": "copy",
 					"name": "✍️ Copy of each stage",
-					"role": "content",
+					"role": "trafficker",
 					"duration_days": 2,
 					"blocks": ["development"]
 				},
 				{
 					"id": "development",
 					"name": "⚙️ Development e integration",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 5,
 					"blocks": ["internal_review"]
 				},
 				{
 					"id": "internal_review",
 					"name": "🔍 Internal review",
-					"role": "traffic",
+					"role": "trafficker",
 					"duration_days": 1,
 					"blocks": ["revision"]
 				},
 				{
 					"id": "revision",
 					"name": "👁️ Customer review",
-					"role": null,
+					"role": "client_rel",
 					"duration_days": 2,
 					"client_must_approve": true,
 					"blocks": ["deployment"]
@@ -1407,15 +1319,27 @@
 				{
 					"id": "deployment",
 					"name": "🚀 Deployment",
-					"role": "development",
+					"role": "developer",
 					"duration_days": 1,
 					"blocks": []
 				}
 			]
 		}
 	],
-
 	"general_activities": [
+		{
+			"id": "brief",
+			"name": "Brief",
+			"icon": "📋",
+			"hash_prefix": "BRI",
+			"kaneo_label_color": "#0197AF",
+			"recurrence": ["once"],
+			"recurring": false,
+			"deliverable": "Latest publications",
+			"role": "creative",
+			"default_priority": "medium",
+			"duration_days": 1
+		},
 		{
 			"id": "ordinary_follow-up",
 			"name": "Routine follow-up with the client",
@@ -1438,7 +1362,7 @@
 			"recurrence": ["monthly", "bimonthly"],
 			"recurring": true,
 			"deliverable": "Organic content report",
-			"role": "client_rel",
+			"role": "community",
 			"default_priority": "medium",
 			"duration_days": 2
 		},
@@ -1451,7 +1375,7 @@
 			"recurrence": ["monthly", "bimonthly"],
 			"recurring": true,
 			"deliverable": "Report paid content",
-			"role": "traffic",
+			"role": "trafficker",
 			"default_priority": "medium",
 			"duration_days": 2
 		},
@@ -1464,7 +1388,7 @@
 			"recurrence": ["monthly", "bimonthly", "on_order"],
 			"recurring": true,
 			"deliverable": "Content strategy",
-			"role": "client_rel",
+			"role": "community",
 			"default_priority": "high",
 			"duration_days": 3
 		},
@@ -1477,7 +1401,7 @@
 			"recurrence": ["once"],
 			"recurring": false,
 			"deliverable": "Initial brief",
-			"role": "content",
+			"role": "creative",
 			"default_priority": "high",
 			"duration_days": 2
 		},
@@ -1490,7 +1414,7 @@
 			"recurrence": ["once"],
 			"recurring": false,
 			"deliverable": "Development plan",
-			"role": "development",
+			"role": "developer",
 			"default_priority": "high",
 			"duration_days": 2
 		}

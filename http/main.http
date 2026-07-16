@@ -1,0 +1,6 @@
+GET http://localhost:1337/api/workspace/z7wQw9tj7uRDio4e4luCKQjtukTCJZaL/
+Content-Type: application/json
+Authorization: Bearer OAVZktViOSDyQXShfUhqelmmYSPVimveJOEDToejGNiNngvZedkmdHMOkutANneC
+
+###
+
