@@ -1,6 +1,9 @@
-GET http://localhost:1337/api/workspace/z7wQw9tj7uRDio4e4luCKQjtukTCJZaL/
+GET http://localhost:1337/api/workspace/z7wQw9tj7uRDio4e4luCKQjtukTCJZaL/members
 Content-Type: application/json
 Authorization: Bearer OAVZktViOSDyQXShfUhqelmmYSPVimveJOEDToejGNiNngvZedkmdHMOkutANneC
 
 ###
 
+GET https://project.canvastetic.org/api/workspace/K7lOLuDWEDmiIIWc7XVjM0NzOTK72QoI/members
+Content-Type: application/json
+Authorization: Bearer RbDDBDriCzmnemXnGZODyRQjPBNfxSZGTKlfTeFVgsfPYGiiPqFJurxvNqaUZDxT
